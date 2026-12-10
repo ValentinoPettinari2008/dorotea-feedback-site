@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Aurora</title>
+<meta name="description" content="Carta, reseñas y opiniones de Café Aurora">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#f6f0e6;
+    --crema-2:#efe6d6;
+    --papel:#fbf8f2;
+    --cafe:#3b2a20;
+    --cafe-suave:#6f5a4b;
+    --acento:#b5651d;
+    --acento-osc:#8f4d12;
+    --linea:#dccfba;
+    --estrella:#d9a21b;
+    --ok:#4d7a4a;
+    --error:#a8372b;
+    --radio:18px;
+    --sombra:0 10px 30px -12px rgba(59,42,32,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--crema);
+    color:var(--cafe);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+  a{color:inherit}
+  .contenedor{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(246,240,230,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--linea);
+  }
+  .nav .contenedor{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600;text-decoration:none}
+  .logo span{color:var(--acento)}
+  nav ul{display:flex;gap:6px;list-style:none}
+  nav a{
+    display:block;padding:8px 14px;border-radius:999px;
+    text-decoration:none;font-size:.92rem;font-weight:500;color:var(--cafe-suave);
+    transition:.2s;
+  }
+  nav a:hover,nav a.activo{background:var(--cafe);color:var(--crema)}
+  .burger{display:none;background:none;border:1px solid var(--linea);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--cafe)}
+
+  /* HERO */
+  .hero{padding:90px 0 70px;text-align:center}
+  .hero .sello{
+    display:inline-block;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--acento-osc);border:1px solid var(--linea);padding:6px 16px;border-radius:999px;margin-bottom:26px;
+  }
+  .hero h1{font-size:clamp(2.6rem,7vw,4.8rem);margin-bottom:18px}
+  .hero h1 em{font-style:italic;font-weight:400;color:var(--acento)}
+  .hero p{max-width:520px;margin:0 auto 32px;color:var(--cafe-suave);font-size:1.08rem}
+  .boton{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--cafe);color:var(--crema);
+    border:none;border-radius:999px;padding:13px 26px;
+    font:600 .95rem 'Inter',sans-serif;text-decoration:none;cursor:pointer;
+    transition:transform .15s, background .2s;
+  }
+  .boton:hover{background:var(--acento-osc);transform:translateY(-1px)}
+  .boton.claro{background:transparent;color:var(--cafe);border:1px solid var(--cafe)}
+  .boton.claro:hover{background:var(--cafe);color:var(--crema)}
+  .boton:disabled{opacity:.6;cursor:wait}
+
+  /* SECCIONES */
+  section{padding:76px 0}
+  section.alt{background:var(--papel);border-block:1px solid var(--linea)}
+  .encabezado{text-align:center;margin-bottom:44px}
+  .encabezado small{display:block;letter-spacing:.22em;text-transform:uppercase;font-size:.75rem;color:var(--acento-osc);margin-bottom:10px}
+  .encabezado h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:10px}
+  .encabezado p{color:var(--cafe-suave);max-width:520px;margin:0 auto}
+
+  /* CARTA */
+  .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+  .tab{
+    background:transparent;border:1px solid var(--linea);color:var(--cafe-suave);
+    padding:9px 20px;border-radius:999px;font:500 .92rem 'Inter',sans-serif;cursor:pointer;transition:.2s;
+  }
+  .tab:hover{border-color:var(--cafe)}
+  .tab.activo{background:var(--cafe);border-color:var(--cafe);color:var(--crema)}
+  .carta{display:grid;grid-template-columns:1fr 1fr;gap:6px 56px;max-width:900px;margin:0 auto}
+  .plato{padding:16px 0;border-bottom:1px dashed var(--linea)}
+  .plato .fila{display:flex;align-items:baseline;gap:10px}
+  .plato h3{font-size:1.12rem;font-weight:600}
+  .plato .puntos{flex:1;border-bottom:1px dotted var(--cafe-suave);opacity:.35;transform:translateY(-4px)}
+  .plato .precio{font-weight:600;color:var(--acento-osc);white-space:nowrap}
+  .plato p{color:var(--cafe-suave);font-size:.9rem;margin-top:2px}
+
+  /* RESEÑAS */
+  .tarjeta-centro{
+    max-width:640px;margin:0 auto;background:var(--crema);border:1px solid var(--linea);
+    border-radius:var(--radio);padding:44px 30px;text-align:center;box-shadow:var(--sombra);
+  }
+  section.alt .tarjeta-centro{background:var(--crema)}
+  .estrellas-deco{color:var(--estrella);font-size:1.7rem;letter-spacing:.2em;margin-bottom:14px}
+  .tarjeta-centro p{color:var(--cafe-suave);margin-bottom:26px}
+
+  /* FORMULARIOS */
+  form.caja{
+    max-width:640px;margin:0 auto;background:var(--papel);
+    border:1px solid var(--linea);border-radius:var(--radio);padding:32px;box-shadow:var(--sombra);
+  }
+  label{display:block;font-size:.85rem;font-weight:600;margin:0 0 6px}
+  input,textarea,select{
+    width:100%;font:400 1rem 'Inter',sans-serif;color:var(--cafe);
+    background:var(--crema);border:1px solid var(--linea);border-radius:12px;padding:12px 14px;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acento);box-shadow:0 0 0 3px rgba(181,101,29,.18)}
+  textarea{resize:vertical;min-height:130px}
+  .campo{margin-bottom:18px}
+  .ayuda{font-size:.8rem;color:var(--cafe-suave);margin-top:5px}
+  .trampa{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+  .aviso{margin-top:16px;padding:12px 14px;border-radius:12px;font-size:.92rem;display:none}
+  .aviso.ok{display:block;background:#e6f0e3;color:var(--ok)}
+  .aviso.error{display:block;background:#f6e2df;color:var(--error)}
+
+  /* MOZOS */
+  .mozos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+  .mozo{
+    background:var(--crema);border:1px solid var(--linea);border-radius:var(--radio);
+    padding:26px 18px 22px;text-align:center;cursor:pointer;font:inherit;color:inherit;
+    transition:transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .mozo:hover,.mozo:focus-visible{transform:translateY(-4px);box-shadow:var(--sombra);border-color:var(--acento);outline:none}
+  .foto{
+    width:112px;height:112px;border-radius:50%;margin:0 auto 14px;overflow:hidden;
+    background:var(--crema-2);border:3px solid var(--papel);box-shadow:0 0 0 1px var(--linea);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-size:2.4rem;color:var(--acento-osc);
+  }
+  .foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .mozo h3{font-size:1.2rem;margin-bottom:2px}
+  .mozo .rol{font-size:.85rem;color:var(--cafe-suave);margin-bottom:12px}
+  .mozo .calificar{font-size:.85rem;font-weight:600;color:var(--acento-osc)}
+
+  /* MODAL */
+  .fondo{
+    position:fixed;inset:0;background:rgba(59,42,32,.55);backdrop-filter:blur(3px);
+    display:none;align-items:center;justify-content:center;padding:20px;z-index:50;
+  }
+  .fondo.abierto{display:flex;animation:aparece .2s ease}
+  @keyframes aparece{from{opacity:0}to{opacity:1}}
+  .modal{
+    background:var(--papel);border-radius:var(--radio);max-width:420px;width:100%;
+    padding:34px 28px 28px;text-align:center;position:relative;max-height:92vh;overflow:auto;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.4);
+  }
+  .cerrar{
+    position:absolute;top:12px;right:14px;background:none;border:none;font-size:1.6rem;
+    cursor:pointer;color:var(--cafe-suave);line-height:1;padding:4px 8px;
+  }
+  .modal .foto{width:96px;height:96px}
+  .modal h3{font-size:1.5rem;margin-bottom:4px}
+  .modal .sub{color:var(--cafe-suave);font-size:.92rem;margin-bottom:18px}
+  .estrellas{display:flex;justify-content:center;gap:6px;margin-bottom:6px}
+  .estrella{
+    background:none;border:none;cursor:pointer;font-size:2.4rem;line-height:1;
+    color:var(--linea);transition:transform .12s,color .12s;padding:2px;
+  }
+  .estrella:hover{transform:scale(1.15)}
+  .estrella.llena{color:var(--estrella)}
+  .etiqueta-estrellas{min-height:1.4em;font-size:.9rem;color:var(--cafe-suave);margin-bottom:16px;font-weight:500}
+  .modal textarea{min-height:90px;margin-bottom:16px;text-align:left}
+
+  /* FOOTER */
+  footer{padding:40px 0;text-align:center;color:var(--cafe-suave);font-size:.88rem;border-top:1px solid var(--linea)}
+  footer strong{font-family:'Fraunces',serif;color:var(--cafe);font-size:1.1rem;display:block;margin-bottom:4px}
+
+  /* RESPONSIVE */
+  @media (max-width:760px){
+    .burger{display:block}
+    nav{position:absolute;top:64px;left:0;right:0;background:var(--crema);border-bottom:1px solid var(--linea);display:none;padding:10px 20px 16px}
+    nav.abierto{display:block}
+    nav ul{flex-direction:column}
+    .carta{grid-template-columns:1fr}
+    .hero{padding:60px 0 50px}
+    section{padding:56px 0}
+    form.caja{padding:24px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="contenedor">
+    <a href="#inicio" class="logo" id="logoNombre">Café <span>Aurora</span></a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#carta">Carta</a></li>
+        <li><a href="#resenas">Reseñas</a></li>
+        <li><a href="#mejorar">Mejoras</a></li>
+        <li><a href="#mozos">Mozos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio" style="padding-bottom:70px">
+    <div class="contenedor">
+      <span class="sello">Café · Bar · Desde 2015</span>
+      <h1>Tu opinión hace<br>mejor cada <em>taza</em></h1>
+      <p>Mirá nuestra carta, dejanos una reseña, contanos qué podemos mejorar y calificá a quien te atendió.</p>
+      <a href="#carta" class="boton">Ver la carta</a>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <section class="alt" id="carta">
+    <div class="contenedor">
+      <div class="encabezado">
+        <small>Nuestra carta</small>
+        <h2>Para cada momento del día</h2>
+        <p>Todo preparado en el momento, con ingredientes frescos.</p>
+      </div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="carta" id="carta-lista"></div>
+    </div>
+  </section>
+
+  <!-- RESEÑAS -->
+  <section id="resenas">
+    <div class="contenedor">
+      <div class="encabezado">
+        <small>Reseñas</small>
+        <h2>Contale al mundo cómo te fue</h2>
+        <p>Tu reseña en Google Maps ayuda a que más gente nos conozca.</p>
+      </div>
+      <div class="tarjeta-centro">
+        <div class="estrellas-deco" aria-hidden="true">★★★★★</div>
+        <p>Te llevamos directo a la sección de reseñas del bar en Google Maps. Solo te lleva un minuto.</p>
+        <a class="boton" id="btnResenas" href="#" target="_blank" rel="noopener">Dejar una reseña en Maps →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COSAS PARA MEJORAR -->
+  <section class="alt" id="mejorar">
+    <div class="contenedor">
+      <div class="encabezado">
+        <small>Tu voz</small>
+        <h2>Cosas para mejorar</h2>
+        <p>¿Algo que no te gustó o que podríamos hacer mejor? Leemos todos los mensajes.</p>
+      </div>
+      <form class="caja" id="formMejoras" novalidate>
+        <div class="campo">
+          <label for="mNombre">Tu nombre <span style="font-weight:400;color:var(--cafe-suave)">(opcional)</span></label>
+          <input id="mNombre" name="nombre" type="text" autocomplete="name" maxlength="60">
+        </div>
+        <div class="campo">
+          <label for="mMensaje">Tu mensaje</label>
+          <textarea id="mMensaje" name="mensaje" required maxlength="1500" placeholder="Contanos qué podemos mejorar..."></textarea>
+        </div>
+        <input class="trampa" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="boton" type="submit">Enviar mensaje</button>
+        <div class="aviso" id="avisoMejoras" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- MOZOS -->
+  <section id="mozos">
+    <div class="contenedor">
+      <div class="encabezado">
+        <small>Atención</small>
+        <h2>Calificá a tu mozo</h2>
+        <p>Elegí a quien te atendió y dale de 1 a 5 estrellas.</p>
+      </div>
+      <div class="mozos" id="mozos-lista"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <strong id="footNombre">Café Aurora</strong>
+    <span id="footDir">Av. Siempre Viva 742 · Rosario</span>
+  </div>
+</footer>
+
+<!-- MODAL CALIFICACIÓN -->
+<div class="fondo" id="fondo" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mdNombre">
+    <button class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
+    <div class="foto" id="mdFoto"></div>
+    <h3 id="mdNombre"></h3>
+    <p class="sub">¿Cómo fue la atención?</p>
+    <div class="estrellas" id="estrellas" role="radiogroup" aria-label="Calificación"></div>
+    <div class="etiqueta-estrellas" id="etiqueta"></div>
+    <textarea id="mdComentario" maxlength="600" placeholder="Comentario (opcional)"></textarea>
+    <input class="trampa" type="text" id="mdTrampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="boton" id="enviarCalif" disabled>Enviar calificación</button>
+    <div class="aviso" id="avisoCalif" role="status"></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN — EDITÁ SOLO ESTA PARTE
+   ===================================================================== */
+const CONFIG = {
+  nombre: "Dorotea",
+  direccion: "Mitre 525, S2600 Venado Tuerto, Santa Fe",
+
+  // Link directo a las reseñas del bar en Google Maps.
+  // Formato recomendado: https://search.google.com/local/writereview?placeid=TU_PLACE_ID
+  // (el Place ID se busca en: developers.google.com/maps/documentation/places/web-service/place-id)
+  // También sirve el link "Compartir" de la ficha del bar en Maps.
+  linkResenas: "https://maps.app.goo.gl/RNxhjTpmoKEdYKTc7",
+
+  // Endpoint de Formspree que reenvía los mensajes al correo del bar.
+  // 1) Creá una cuenta gratis en formspree.io  2) Nuevo formulario con el email del bar
+  // 3) Pegá acá la URL que te da, tipo: https://formspree.io/f/abcdwxyz
+  endpointCorreo: "https://formspree.io/f/xwlbleyn"
+};
+
+const CARTA = {
+  "Cafetería": [
+    ["Espresso", "Simple, intenso, de tueste medio", 2800],
+    ["Cortado", "Espresso con un toque de leche", 3200],
+    ["Flat white", "Doble espresso y leche texturizada", 4200],
+    ["Capuchino", "Con espuma cremosa y cacao", 4300],
+    ["Latte vainilla", "Suave y dulce, con jarabe casero", 4600],
+    ["Chocolate caliente", "Con chocolate semiamargo real", 4800]
+  ],
+  "Para comer": [
+    ["Tostado de jamón y queso", "Pan de masa madre, queso fundido", 6900],
+    ["Tostón de palta", "Palta, huevo poché y semillas", 7800],
+    ["Medialunas (x3)", "De manteca, recién horneadas", 4200],
+    ["Croissant de almendras", "Relleno de crema frangipane", 5200],
+    ["Ensalada de la casa", "Hojas verdes, quinoa y vinagreta cítrica", 8200],
+    ["Sándwich de lomito", "Lomito, rúcula, tomate y mayonesa casera", 9600]
+  ],
+  "Dulces": [
+    ["Cheesecake de frutos rojos", "Base de galleta y salsa casera", 5600],
+    ["Brownie con helado", "Chocolate intenso y crema americana", 5900],
+    ["Torta del día", "Preguntale al mozo cuál es hoy", 5200],
+    ["Alfajor artesanal", "Dulce de leche y coco", 2600]
+  ],
+  "Bebidas": [
+    ["Jugo de naranja exprimido", "Vaso 350 ml", 3900],
+    ["Limonada con menta y jengibre", "Jarra individual", 4300],
+    ["Agua con o sin gas", "500 ml", 2200],
+    ["Cerveza artesanal", "Pinta de la tirada del día", 5400],
+    ["Copa de vino", "Malbec o Torrontés", 5800]
+  ]
+};
+
+// Poné las fotos en una carpeta "fotos" junto a este archivo (ej: fotos/martin.jpg).
+// Si la foto no existe, se muestra la inicial del nombre.
+const MOZOS = [
+  { id: "martin", nombre: "Martín", rol: "Mozo", foto: "fotos/martin.jpg" },
+  { id: "lucia",  nombre: "Lucía",  rol: "Moza", foto: "fotos/lucia.jpg" },
+  { id: "nicolas",nombre: "Nicolás",rol: "Mozo", foto: "fotos/nicolas.jpg" },
+  { id: "sofia",  nombre: "Sofía",  rol: "Moza", foto: "fotos/sofia.jpg" }
+];
+
+/* =====================================================================
+   LÓGICA — no hace falta tocar nada de acá para abajo
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pesos = n => "$" + n.toLocaleString("es-AR");
+const endpointListo = () => CONFIG.endpointCorreo && !CONFIG.endpointCorreo.includes("TU_ID");
+
+// Datos del bar
+document.title = CONFIG.nombre;
+const partes = CONFIG.nombre.split(" ");
+$("#logoNombre").innerHTML = esc(partes[0]) + (partes[1] ? " <span>" + esc(partes.slice(1).join(" ")) + "</span>" : "");
+$("#footNombre").textContent = CONFIG.nombre;
+$("#footDir").textContent = CONFIG.direccion;
+$("#btnResenas").href = CONFIG.linkResenas;
+
+// Menú móvil
+const burger = $("#burger"), menu = $("#menu");
+burger.addEventListener("click", () => {
+  const abierto = menu.classList.toggle("abierto");
+  burger.setAttribute("aria-expanded", abierto);
+});
+menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.classList.remove("abierto"); burger.setAttribute("aria-expanded", false); } });
+
+// Resaltar sección activa
+const enlaces = [...document.querySelectorAll("nav a")];
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (e.isIntersecting) enlaces.forEach(a => a.classList.toggle("activo", a.getAttribute("href") === "#" + e.target.id));
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+["carta","resenas","mejorar","mozos"].forEach(id => obs.observe(document.getElementById(id)));
+
+// Carta
+const tabs = $("#tabs"), lista = $("#carta-lista");
+const categorias = Object.keys(CARTA);
+function mostrarCategoria(cat) {
+  [...tabs.children].forEach(b => { const on = b.dataset.cat === cat; b.classList.toggle("activo", on); b.setAttribute("aria-selected", on); });
+  lista.innerHTML = CARTA[cat].map(([n, d, p]) => `
+    <div class="plato">
+      <div class="fila"><h3>${esc(n)}</h3><span class="puntos"></span><span class="precio">${pesos(p)}</span></div>
+      <p>${esc(d)}</p>
+    </div>`).join("");
+}
+categorias.forEach(cat => {
+  const b = document.createElement("button");
+  b.className = "tab"; b.textContent = cat; b.dataset.cat = cat; b.setAttribute("role", "tab");
+  b.addEventListener("click", () => mostrarCategoria(cat));
+  tabs.appendChild(b);
+});
+mostrarCategoria(categorias[0]);
+
+// Envío genérico al correo del bar (Formspree)
+async function enviarAlCorreo(datos) {
+  if (!endpointListo()) {
+    // Modo demo: todavía no se configuró el correo
+    console.info("MODO DEMO — se enviaría:", datos);
+    await new Promise(r => setTimeout(r, 600));
+    return { demo: true };
+  }
+  const r = await fetch(CONFIG.endpointCorreo, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(datos)
+  });
+  if (!r.ok) throw new Error("Error al enviar");
+  return { demo: false };
+}
+function aviso(el, tipo, texto) { el.className = "aviso " + tipo; el.textContent = texto; }
+const textoExito = demo => demo
+  ? "¡Listo! (Modo demo: configurá el correo en CONFIG para que llegue al bar.)"
+  : "¡Gracias! Recibimos tu mensaje.";
+
+// Formulario "cosas para mejorar"
+$("#formMejoras").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, av = $("#avisoMejoras"), btn = f.querySelector("button");
+  if (f._gotcha.value) return; // spam
+  const mensaje = f.mensaje.value.trim();
+  if (mensaje.length < 5) return aviso(av, "error", "Escribí un mensaje un poco más largo, por favor.");
+  btn.disabled = true; av.className = "aviso";
+  try {
+    const res = await enviarAlCorreo({
+      _subject: "Sugerencia de mejora — " + CONFIG.nombre,
+      tipo: "Cosas para mejorar",
+      nombre: f.nombre.value.trim() || "Anónimo",
+      mensaje
+    });
+    aviso(av, "ok", textoExito(res.demo));
+    f.reset();
+  } catch {
+    aviso(av, "error", "No pudimos enviar el mensaje. Probá de nuevo en un rato.");
+  } finally { btn.disabled = false; }
+});
+
+// Mozos
+const contMozos = $("#mozos-lista");
+const fotoHTML = m => `<img src="${esc(m.foto)}" alt="Foto de ${esc(m.nombre)}" onerror="this.parentNode.textContent='${esc(m.nombre.charAt(0))}'">`;
+contMozos.innerHTML = MOZOS.map(m => `
+  <button class="mozo" data-id="${esc(m.id)}" aria-label="Calificar a ${esc(m.nombre)}">
+    <div class="foto">${fotoHTML(m)}</div>
+    <h3>${esc(m.nombre)}</h3>
+    <div class="rol">${esc(m.rol)}</div>
+    <div class="calificar">★ Calificar</div>
+  </button>`).join("");
+
+// Modal de calificación
+const fondo = $("#fondo"), boxEstrellas = $("#estrellas"), etiqueta = $("#etiqueta");
+const btnEnviar = $("#enviarCalif"), avCalif = $("#avisoCalif");
+const etiquetas = ["", "Muy mala", "Mala", "Regular", "Buena", "Excelente"];
+let mozoActual = null, puntaje = 0, ultimoFoco = null;
+
+boxEstrellas.innerHTML = [1,2,3,4,5].map(n =>
+  `<button class="estrella" data-n="${n}" role="radio" aria-checked="false" aria-label="${n} ${n===1?'estrella':'estrellas'}">★</button>`).join("");
+const botonesEstrella = [...boxEstrellas.children];
+
+function pintar(hasta) { botonesEstrella.forEach((b, i) => b.classList.toggle("llena", i < hasta)); }
+function fijar(n) {
+  puntaje = n; pintar(n);
+  botonesEstrella.forEach((b, i) => b.setAttribute("aria-checked", i + 1 === n));
+  etiqueta.textContent = n ? etiquetas[n] : "";
+  btnEnviar.disabled = !n;
+}
+botonesEstrella.forEach(b => {
+  b.addEventListener("click", () => fijar(+b.dataset.n));
+  b.addEventListener("mouseenter", () => { pintar(+b.dataset.n); etiqueta.textContent = etiquetas[+b.dataset.n]; });
+});
+boxEstrellas.addEventListener("mouseleave", () => { pintar(puntaje); etiqueta.textContent = puntaje ? etiquetas[puntaje] : ""; });
+
+function abrirModal(id) {
+  mozoActual = MOZOS.find(m => m.id === id); if (!mozoActual) return;
+  ultimoFoco = document.activeElement;
+  $("#mdNombre").textContent = mozoActual.nombre;
+  $("#mdFoto").innerHTML = fotoHTML(mozoActual);
+  $("#mdComentario").value = ""; avCalif.className = "aviso"; fijar(0);
+  fondo.classList.add("abierto"); fondo.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  botonesEstrella[4].focus();
+}
+function cerrarModal() {
+  fondo.classList.remove("abierto"); fondo.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = ""; if (ultimoFoco) ultimoFoco.focus();
+}
+contMozos.addEventListener("click", e => { const b = e.target.closest(".mozo"); if (b) abrirModal(b.dataset.id); });
+$("#cerrar").addEventListener("click", cerrarModal);
+fondo.addEventListener("click", e => { if (e.target === fondo) cerrarModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && fondo.classList.contains("abierto")) cerrarModal(); });
+
+btnEnviar.addEventListener("click", async () => {
+  if ($("#mdTrampa").value || !mozoActual || !puntaje) return;
+  btnEnviar.disabled = true; avCalif.className = "aviso";
+  try {
+    const res = await enviarAlCorreo({
+      _subject: `Calificación para ${mozoActual.nombre}: ${puntaje}/5 — ${CONFIG.nombre}`,
+      tipo: "Calificación de mozo",
+      mozo: mozoActual.nombre,
+      estrellas: puntaje + " de 5",
+      comentario: $("#mdComentario").value.trim() || "(sin comentario)"
+    });
+    aviso(avCalif, "ok", res.demo ? "¡Gracias! (Modo demo: configurá el correo en CONFIG.)" : "¡Gracias por calificar!");
+    setTimeout(cerrarModal, 1600);
+  } catch {
+    aviso(avCalif, "error", "No pudimos enviar tu calificación. Probá de nuevo.");
+    btnEnviar.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
